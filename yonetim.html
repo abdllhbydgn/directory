@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta name="description" content="Mısır’da 1.100’den fazla firma: iletişim ve üretim bilgileri"><meta property="og:type" content="website"><meta property="og:site_name" content="NSCS GROUP"><meta property="og:title" content="NSCS Firma Rehberi"><meta property="og:description" content="Mısır’da 1.100’den fazla firma: iletişim ve üretim bilgileri"><meta property="og:url" content="https://directory.nscstr.com/yonetim.html"><meta property="og:image" content="https://directory.nscstr.com/kart.jpg?v=3"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Mısır’da 1.100’den fazla firma: iletişim ve üretim bilgileri"><meta property="og:type" content="website"><meta property="og:site_name" content="NSCS GROUP"><meta property="og:title" content="NSCS Firma Rehberi"><meta property="og:description" content="Mısır’da 1.100’den fazla firma: iletişim ve üretim bilgileri"><meta property="og:url" content="https://directory.nscstr.com/yonetim.html"><meta property="og:image" content="https://directory.nscstr.com/kart.jpg?v=4"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' https://nscstr.com; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.github.com http://127.0.0.1:47831; base-uri 'none'; form-action 'none'">
 <title>Firma Rehberi</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -509,7 +509,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-24T20:00:35.334Z';
+const SURUM_ISO='2026-12-24T21:34:22.354Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1890,7 +1890,7 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
       let yollar=[],n=0;const bos=[];
       if(!o.siteyok){
       try{const r=await fetch('https://api.github.com/repos/abdllhbydgn/nscstr/git/trees/main?recursive=1',{cache:'no-store'});if(!r.ok)throw 0;yollar=(await r.json()).tree.filter(x=>x.type==='blob'&&!/^\./.test(x.path)).map(x=>x.path);}catch(e){}
-      if(!yollar.length){yollar=['index.html','rehber/index.html','rehber/yonetim.html','rehber/deneme.html','rehber/veri.sifreli','rehber/logolar.sifreli','rehber/kart.jpg'];eksik.push('dosya listesi alinamadi; yalnız rehber dosyalari');}
+      if(!yollar.length){yollar=['index.html','yonetim.html','deneme.html','veri.sifreli','logolar.sifreli','kart.jpg'];eksik.push('dosya listesi alinamadi; yalnız rehber dosyalari');}
       for(const yol of yollar){
         bildir(T('Yedek hazırlanıyor…')+' '+(++n)+'/'+yollar.length);
         try{const r=await fetch('../'+yol.split('/').map(encodeURIComponent).join('/'),{cache:'no-store'});if(!r.ok)throw 0;dosyalar.push(['site/'+yol,new Uint8Array(await r.arrayBuffer())]);}catch(e){bos.push(yol);}
