@@ -221,6 +221,8 @@ body:has(#ortu[style*="flex"]) #yukari{display:none!important}
 [dir=rtl] #altbant small,[dir=rtl] #altbant .marka small{letter-spacing:0}
 #altbant .harf.arp small b{margin:0}
 #altbant:not(.dar) small{top:37px!important}#altbant.dar small{margin-top:3px!important}
+#altbant .marka img{height:30px;width:auto;max-width:none;margin:0}#altbant{-webkit-text-size-adjust:100%}
+#altbant.dar>div>a:nth-child(n+5){grid-column:span 2}#altbant.dar .marka img{height:24px;width:auto;max-width:none}#altbant.dar small{white-space:nowrap;overflow-wrap:normal}
 .marka{display:flex}
 .marka img{height:32px;width:auto}
 .marka small{font-size:8px;font-weight:700;letter-spacing:1.5px;line-height:1.6;color:#d6e9ed}
@@ -514,7 +516,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-26T21:03:52.951Z';
+const SURUM_ISO='2026-12-26T21:15:07.413Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1171,7 +1173,7 @@ function altBant(){
     +SOSYAL.map(([u,ad,renk,yol])=>a(u,ad,`<span class="sos"><svg viewBox="0 0 24 24"><path fill="${renk}" d="${yol}"/></svg><small>${ad}</small></span>`)).join('')
     +a('https://abdllhbydgn.github.io/arapca/#/fabrika',T('Arapça öğren'),`<span class="marka"><img src="resim/d8ddf40a74.png" alt="NSCS Arapça Öğren"><small>${T('Arapça Öğren')}</small></span>`)
     +a('https://directory.nscstr.com/',T('FİRMA REHBERİ'),`<span class="marka"><img src="resim/615e87ecbd.png" alt="nscs-r"><small>${BH(T('FİRMA REHBERİ'))}</small></span>`)
-    +a('https://www.nscstr.com/','NSCS',`<span class="marka"><img src="${siyahLogo()}" alt="NSCS"><small>${BH(T('TEXTILE CONSULTING'))}</small></span>`)
+    +a('https://www.nscstr.com/','NSCS',`<span class="marka"><img src="resim/nscs-t.png" alt="NSCS"><small>${BH(T('TEXTILE CONSULTING'))}</small></span>`)
     +a('https://abdllhbydgn.github.io/nscsportal/','NSCS Portal',`<span class="marka"><img src="resim/15293ba120.png" alt="NSCS-QP"><small>${BH(T('QUALITY PORTAL'))}</small></span>`)
     +'</div></footer>';
 }
