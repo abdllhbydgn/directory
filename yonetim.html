@@ -515,7 +515,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-26T22:17:14.761Z';
+const SURUM_ISO='2026-12-26T22:23:00.537Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1888,7 +1888,7 @@ $('#nl2').onclick=()=>{$('nav button[data-s=panel]').click();$('#panel').scrollT
       await sdk();
       const oku=async ad=>{try{return (await fb.db.collection(ad).get()).docs.map(x=>({id:x.id,...x.data()}));}catch(e){return null;}};
       const uyeler=await oku('fr_users'),ayar=await oku('fr_config'),eksik=[];
-      if(!uyeler)eksik.push('uyeler (okunamadi)');if(!ayar)eksik.push('ayarlar (okunamadi)');
+      if(!uyeler)eksik.push('uyeler (okunamadi)');
       j('veri/firmalar.json',veri);j('veri/silinenler.json',sil);j('veri/ana-kayit.json',ana);j('veri/duzenlemeler-ham.json',deg);
       if(uyeler)j('veri/uyeler.json',uyeler);
       if(ayar)j('veri/ayarlar.json',ayar.filter(x=>x.id!=='anahtar'));
