@@ -196,7 +196,7 @@ body:has(#ortu[style*="flex"]) #yukari{display:none!important}
 #altbant{padding-bottom:46px}
 .harf.arp{background:none;margin-inline:12px}
 .harf.arp{align-items:flex-end}.harf.arp .ayn{flex:none;width:39px;height:39px;margin-bottom:-2px}
-.harf .ayn{display:block;width:32px;height:32px;background:#22c55e;-webkit-mask:url(https://abdllhbydgn.github.io/arapca/assets/logo-ayn.png) center/contain no-repeat;mask:url(https://abdllhbydgn.github.io/arapca/assets/logo-ayn.png) center/contain no-repeat}
+.harf .ayn{display:block;width:32px;height:32px;background:#22c55e;-webkit-mask:url(https://arabic.nscstr.com/assets/logo-ayn.png) center/contain no-repeat;mask:url(https://arabic.nscstr.com/assets/logo-ayn.png) center/contain no-repeat}
 .harf.arp small{text-align:center;letter-spacing:0}.harf.arp small b{display:block;font-size:11px;line-height:13px}.harf.arp small em{margin-top:2px;display:block;font-style:normal;color:#ff7f00;font-size:7px;line-height:10px;letter-spacing:.5px}
 [dir=rtl] .harf.arp small em{font-size:9px;letter-spacing:0}
 #altbant .marka{position:relative}
@@ -516,7 +516,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-26T21:15:07.413Z';
+const SURUM_ISO='2026-12-26T21:39:59.471Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1134,7 +1134,7 @@ const AS_YASAL={"kvkk":{"tr":{"t":"Kişisel Verilerin Korunması Aydınlatma Met
 function altSayfa(k){
   document.querySelector('#altsayfa')?.remove();
   const i=DIL==='ar'?2:DIL==='en'?1:0,t=a=>a[i];
-  const S='https://abdllhbydgn.github.io/nscstr/';
+  const S='https://nscstr.com/';
   const a=(u,m,ek='')=>`<a href="${u}" target="_blank" rel="noopener" ${ek}>${m}</a>`;
   const d2=(x,m)=>`<button type="button" data-as="${x}">${m}</button>`;
   const sutun=(b,l,c='')=>`<div class="${c}"><h4>${t(b)}</h4>${l.join('')}</div>`;
@@ -1171,10 +1171,10 @@ function altBant(){
   const harf=(h,y)=>`<span class="harf"><b>${h}</b><i></i><small>${y}</small></span>`;
   return tvBlok()+`<footer id="altbant"><h5>${T('NSCS GROUP')}</h5><div>`
     +SOSYAL.map(([u,ad,renk,yol])=>a(u,ad,`<span class="sos"><svg viewBox="0 0 24 24"><path fill="${renk}" d="${yol}"/></svg><small>${ad}</small></span>`)).join('')
-    +a('https://abdllhbydgn.github.io/arapca/#/fabrika',T('Arapça öğren'),`<span class="marka"><img src="resim/d8ddf40a74.png" alt="NSCS Arapça Öğren"><small>${T('Arapça Öğren')}</small></span>`)
+    +a('https://arabic.nscstr.com/#/fabrika',T('Arapça öğren'),`<span class="marka"><img src="resim/d8ddf40a74.png" alt="NSCS Arapça Öğren"><small>${T('Arapça Öğren')}</small></span>`)
     +a('https://directory.nscstr.com/',T('FİRMA REHBERİ'),`<span class="marka"><img src="resim/615e87ecbd.png" alt="nscs-r"><small>${BH(T('FİRMA REHBERİ'))}</small></span>`)
     +a('https://www.nscstr.com/','NSCS',`<span class="marka"><img src="resim/nscs-t.png" alt="NSCS"><small>${BH(T('TEXTILE CONSULTING'))}</small></span>`)
-    +a('https://abdllhbydgn.github.io/nscsportal/','NSCS Portal',`<span class="marka"><img src="resim/15293ba120.png" alt="NSCS-QP"><small>${BH(T('QUALITY PORTAL'))}</small></span>`)
+    +a('https://portal.nscstr.com/','NSCS Portal',`<span class="marka"><img src="resim/15293ba120.png" alt="NSCS-QP"><small>${BH(T('QUALITY PORTAL'))}</small></span>`)
     +'</div></footer>';
 }
 function panel(kap){
