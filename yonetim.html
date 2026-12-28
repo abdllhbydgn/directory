@@ -532,7 +532,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-28T21:55:32.476Z';
+const SURUM_ISO='2026-12-28T21:58:04.511Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1093,7 +1093,7 @@ function ciz(){
   const p=sayfa==='panel'&&!aramada;
   kenar();
   if(aramada)document.querySelectorAll('#kat button.on').forEach(b=>b.classList.remove('on'));
-  const lp=!p&&!aramada&&['hepsi','turk','misir'].includes(sayfa);
+  const lp=!p&&!aramada&&['hepsi','turk','misir','acente'].includes(sayfa);
   $('#panel').style.display=p||lp?'flex':'none';document.querySelector('main').classList.toggle('lp',lp);
   for(const s of ['#govde','#cipler'])$(s).style.display=p?'none':'';
   $('#baslik').textContent=aramada?T('Arama · Tüm Firmalar'):p?T('Ana Panel'):T(LISTE[sayfa]||'Tüm Firmalar')+(grupF?' · '+T(grupF):'')+(musF?' · '+T(musF):'')+(sehirF?' · '+T(sehirF):'');
@@ -1105,7 +1105,7 @@ function ciz(){
     +`<select class="cip" id="mus">${secenek('',T('Kime çalışıyor: hepsi'),musF)}${musteriSay(veri(sayfa)).map(([a,n])=>secenek(a,T(a)+' ('+n+')',musF)).join('')}</select>`
     +`<select class="cip" id="grup">${secenek('',T('Sektör: hepsi'),grupF)}${sektorListesi(veri(sayfa)).map(([a,n,alt])=>secenek(a,(alt?'— ':'')+T(a)+' ('+n+')',grupF)).join('')}</select>`
     +`<select class="cip" id="sirala">${[['ad','Ada göre'],['','Sıralama: liste'],['kapasite','Kapasiteye göre']].map(([v,a])=>secenek(v,T(a),siraF)).join('')}</select>`+'<span id="say"></span>';
-  if(lp&&!(panelSon&&panelSon.s===sayfa&&panelSon.t===D.turk&&panelSon.m===D.misir))panel(sayfa);
+  if(lp&&!(panelSon&&panelSon.s===sayfa&&panelSon.t===D.turk&&panelSon.m===D.misir&&panelSon.a===D.acente))panel(sayfa);
   liste();
 }
 // arama: firmanin TUM alanlarinda (ad, yetkili, telefon, e-posta, sehir, adres, urun, sektor, musteri...) arar; logo ve kimlik hariç
@@ -1196,8 +1196,9 @@ function altBant(){
 function panel(kap){
   kap=kap||'panel';const ana=kap==='panel'||kap==='hepsi',G=ana?'hepsi':kap,ic=f=>f();
   const T_=kap==='misir'?[]:D.turk,M=kap==='turk'?[]:D.misir,H=T_.concat(M),say=(l,k)=>l.filter(FILTRE[k][1]).length;
-  panelSon=kap==='panel'?null:{s:kap,t:D.turk,m:D.misir};
+  panelSon=kap==='panel'?null:{s:kap,t:D.turk,m:D.misir,a:D.acente};
   const kart=(g,f,n,ad,ik)=>`<button data-g="${g}" data-f="${f}"><i data-ik="${ik}">${ik}</i><strong data-say="${n}">${n}</strong><span>${T(ad)}</span></button>`;
+  if(kap==='acente'){const A=D.acente,ak=(f,n,ad,ik)=>kart('acente',f,n,ad,ik);$('#panel').innerHTML='<div class="hero">'+ak('',A.length,'Acente / mümessil','◆')+ak('mail',say(A,'mail'),'E-postası olan','✉')+ak('tel',say(A,'tel'),'Telefonu olan firma','☎')+ak('musteri',say(A,'musteri'),'Kime çalıştığı bilinen','🤝')+ak('yetkili',say(A,'yetkili'),'Yetkilisi bilinen','👤')+'</div>';return;}
   const mini=(g,f,n,ad)=>`<button class="${g==='turk'?'tr':''}" data-g="${g}" data-f="${f}"><strong data-say="${n}">${n}</strong>${T(ad)}</button>`;
   const heroT='<div class="hero t">'+kart('turk','',T_.length,'Türk firması','★')+kart('turk','tekstil',say(T_,'tekstil'),'Türk tekstil firması','🧵')+kart('turk','faal',say(T_,'faal'),'Faaliyette olduğu bilinen Türk firması','✔')+ic(()=>kart('turk','musteri',say(T_,'musteri'),'Kime çalıştığı bilinen','🤝')+kart('turk','kapasite',say(T_,'kapasite'),'Kapasitesi bilinen firma','⚙'))+'</div>';
   const heroM='<div class="hero m">'+kart('misir','',M.length,'Mısır firması','▲')+kart('misir','mail',say(M,'mail'),'E-postası olan','✉')+kart('misir','tel',say(M,'tel'),'Telefonu olan firma','☎')+ic(()=>kart('misir','musteri',say(M,'musteri'),'Kime çalıştığı bilinen','🤝')+kart('misir','kapasite',say(M,'kapasite'),'Kapasitesi bilinen firma','⚙'))+'</div>';
