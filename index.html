@@ -487,6 +487,15 @@ body.acik #altsayfa .as-o,body:not(.uye) #altsayfa .as-uye{display:none}
 .hero i[data-ik="✉"]{animation:ik-uc 2s ease-in-out infinite}
 @keyframes ik-cal{0%,50%,100%{transform:rotate(0)}6%,18%,30%{transform:rotate(-16deg)}12%,24%,36%{transform:rotate(16deg)}}
 @keyframes ik-uc{50%{transform:translate(-6px,-9px) rotate(-8deg) scale(1.08)}}
+
+/* 3 boyutlu donen pasta */
+@property --a{syntax:"<angle>";inherits:true;initial-value:0deg}
+@keyframes p3-don{to{--a:360deg}}@keyframes p3-yuz{50%{transform:translateY(-7px)}}
+.p3d{position:relative;width:250px;height:190px;flex:none;margin:0 auto;animation:p3-yuz 3.5s ease-in-out infinite,p3-don 14s linear infinite}
+.p3d s{position:absolute;left:10px;top:-32px;width:230px;height:230px;border-radius:50%;text-decoration:none;-webkit-mask:radial-gradient(circle,transparent 78px,#000 79px);mask:radial-gradient(circle,transparent 78px,#000 79px);transform:translateY(var(--y)) scaleY(.6);filter:brightness(.62)}
+.p3d s:last-of-type{filter:none}
+.p3d .y{position:absolute;left:0;right:0;top:71px;text-align:center;font-size:11px;line-height:1.3;color:var(--soft)}
+.p3d .y b{display:block;font-size:24px;color:var(--n)}
 </style></head><body>
 <div id="giris">
   <div class="diller"><button data-dil="tr">TR</button><button data-dil="en">EN</button><button data-dil="ar">AR</button></div>
@@ -533,7 +542,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-28T21:58:03.895Z';
+const SURUM_ISO='2026-12-28T22:00:41.868Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1217,7 +1226,7 @@ function panel(kap){
   // uretim dagilimi halkasi
   const R=['#124e5c','#ff7f00','#2a8a9c','#0c2f38','#ffb266','#a9c7ce'],pay=grupSay(KONF.concat(KMS)),top=pay.reduce((s,x)=>s+x[1],0)||1;let bas=0;
   const dilim=pay.map(([,n],i)=>{const s=bas;bas+=n/top*360;return `${R[i]} ${s}deg ${bas}deg`;}).join(',');
-  const halka=`<div class="kutu"><h4>${T('Üretim dağılımı')}</h4><div class="halka"><div class="daire" style="background:conic-gradient(${dilim})"><div><b>${H.filter(f=>f.tekstil||kategoriler(f).includes(TEKSTIL)).length}</b>${T('tekstil firması')}</div></div><ul>`
+  const halka=`<div class="kutu"><h4>${T('Üretim dağılımı')}</h4><div class="halka"><div class="p3d">${[22,20,18,16,14,12,10,8,6,4,2,0].map(y=>`<s style="--y:${y}px;background:conic-gradient(from var(--a),${dilim})"></s>`).join('')}<div class="y"><b>${H.filter(f=>f.tekstil||kategoriler(f).includes(TEKSTIL)).length}</b>${T('tekstil firması')}</div></div><ul>`
     +pay.map(([k,n],i)=>`<li class="bar-li" data-g="${G}" data-u="${esc(k)}"><i style="background:${R[i]}"></i>${esc(T(k))}<b>${n}</b></li>`).join('')+'</ul></div></div>';
   const isKolu=cubuk('İş kolları',grupSay(GRUPLAR.map(g=>g[0])).sort((a,c)=>c[1]-a[1]),'u');
   const sektorler=cubuk('Sektörler',sektorListesi(H).filter(x=>!x[2]).map(x=>[x[0],x[1]]).sort((a,c)=>c[1]-a[1]),'u');
