@@ -543,7 +543,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-28T22:17:30.641Z';
+const SURUM_ISO='2026-12-28T22:19:06.280Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1224,14 +1224,16 @@ function panel(kap){
     +bl.map(([k,t,m])=>`<div class="bar" data-g="${G}" data-q="${esc(k)}"><span>${esc(T(k))}</span><div><i class="tr" style="width:${t/bx*100}%"></i><i class="m" style="width:${m/bx*100}%"></i></div><b>${t+m}</b></div>`).join('')+'</div>';
   const cubuk=(ad,l,oz)=>{const x=l[0]?l[0][1]:1;return `<div class="kutu"><h4>${T(ad)}</h4>`+l.map(([k,n])=>`<div class="bar" data-g="${G}" data-${oz}="${esc(k)}"><span>${esc(T(k))}</span><div><i style="width:${n/x*100}%"></i></div><b>${n}</b></div>`).join('')+'</div>';};
   const grupSay=a=>a.map(g=>[g,H.filter(f=>gruplar(f).includes(g)).length]).filter(x=>x[1]);
-  // uretim dagilimi halkasi
-  const R=['#124e5c','#ff7f00','#2a8a9c','#0c2f38','#ffb266','#a9c7ce'],pay=grupSay(KONF.concat(KMS)),top=pay.reduce((s,x)=>s+x[1],0)||1;let bas=0;
+  // uretim dagilimi halkasi (acentede uretim yok: sehir dagilimi)
+  if(A)Object.assign(SOZLUK,{'Şehirlere göre dağılım':['By city','حسب المدينة'],'Diğer şehirler':['Other cities','مدن أخرى'],'Şehir yazılmamış':['City not given','المدينة غير مذكورة'],'acente':['agencies','وكيل']});
+  const sehirPay=()=>{const t=[...b.values()].map(([k,a,m])=>[k,a+m]).sort((x,y)=>y[1]-x[1]),ilk=t.slice(0,4),say4=l=>l.reduce((s,x)=>s+x[1],0),diger=say4(t.slice(4)),yok=H.length-say4(t);return ilk.concat(diger?[['Diğer şehirler',diger,1]]:[],yok?[['Şehir yazılmamış',yok,1]]:[]);};
+  const R=['#124e5c','#ff7f00','#2a8a9c','#0c2f38','#ffb266','#a9c7ce'],pay=A?sehirPay():grupSay(KONF.concat(KMS)),top=pay.reduce((s,x)=>s+x[1],0)||1;let bas=0;
   const dilim=pay.map(([,n],i)=>{const s=bas;bas+=n/top*360;return `${R[i]} ${s}deg ${bas}deg`;}).join(',');
-  const halka=`<div class="kutu"><h4>${T('Üretim dağılımı')}</h4><div class="halka"><div class="p3d">${[22,20,18,16,14,12,10,8,6,4,2,0].map(y=>`<s style="--y:${y}px;background:conic-gradient(from var(--a),${dilim})"></s>`).join('')}<div class="y"><b>${H.filter(f=>f.tekstil||kategoriler(f).includes(TEKSTIL)).length}</b>${T('tekstil firması')}</div></div><ul>`
-    +pay.map(([k,n],i)=>`<li class="bar-li" data-g="${G}" data-u="${esc(k)}"><i style="background:${R[i]}"></i>${esc(T(k))}<b>${n}</b></li>`).join('')+'</ul></div></div>';
+  const halka=`<div class="kutu"><h4>${T(A?'Şehirlere göre dağılım':'Üretim dağılımı')}</h4><div class="halka"><div class="p3d">${[22,20,18,16,14,12,10,8,6,4,2,0].map(y=>`<s style="--y:${y}px;background:conic-gradient(from var(--a),${dilim})"></s>`).join('')}<div class="y"><b>${A?H.length:H.filter(f=>f.tekstil||kategoriler(f).includes(TEKSTIL)).length}</b>${T(A?'acente':'tekstil firması')}</div></div><ul>`
+    +pay.map(([k,n,toplu],i)=>`<li class="bar-li"${toplu?'':` data-g="${G}" data-${A?'q':'u'}="${esc(k)}"`}><i style="background:${R[i]}"></i>${esc(T(k))}<b>${n}</b></li>`).join('')+'</ul></div></div>';
   const isKolu=cubuk('İş kolları',grupSay(GRUPLAR.map(g=>g[0])).sort((a,c)=>c[1]-a[1]),'u');
   const sektorler=cubuk('Sektörler',sektorListesi(H).filter(x=>!x[2]).map(x=>[x[0],x[1]]).sort((a,c)=>c[1]-a[1]),'u');
-  $('#panel').innerHTML=A?heroA+'<div class="kutular">'+bolge+(musteriSay(H).length?cubuk('Kimlere çalışıyorlar',musteriSay(H).slice(0,12),'m'):'')+sektorler+'</div>':(kap==='turk'?heroT+miniT:kap==='misir'?heroM+miniM:hero+kucukler)+(kap==='panel'?aranacakKutu():'')+'<div class="kutular">'+bolge+cubuk('Kimlere çalışıyorlar',musteriSay(H).slice(0,12),'m')+halka+isKolu+sektorler+'</div>';
+  $('#panel').innerHTML=A?heroA+'<div class="kutular">'+bolge+(musteriSay(H).length?cubuk('Kimlere çalışıyorlar',musteriSay(H).slice(0,12),'m'):'')+halka+sektorler+'</div>':(kap==='turk'?heroT+miniT:kap==='misir'?heroM+miniM:hero+kucukler)+(kap==='panel'?aranacakKutu():'')+'<div class="kutular">'+bolge+cubuk('Kimlere çalışıyorlar',musteriSay(H).slice(0,12),'m')+halka+isKolu+sektorler+'</div>';
   if(kap==='panel')altKur($('#panel'));
   // sayilar yukari saysin
   const ogeler=[...document.querySelectorAll('#panel [data-say]')],t0=performance.now();
