@@ -515,7 +515,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-28T20:50:59.026Z';
+const SURUM_ISO='2026-12-28T20:54:45.416Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1161,7 +1161,7 @@ function tvOynat(){
 }
 // footer ustunde tanitim videosu (mevcut tanitim.mp4; nscstr.com yanit vermezse ayni dosyanin GitHub kopyasi)
 function tvBlok(){
-  const Y={tr:['Tanıtım videomuz','NSCS ile şirketiniz uçuşa hazır'],en:['Our introduction video','With NSCS, your company is ready to take off'],ar:['فيديو التعريف','مع NSCS شركتكم جاهزة للانطلاق']}[DIL]||['Tanıtım videomuz',''];
+  const Y={tr:['Tanıtım videomuz','NSCS ile şirketiniz büyüsün'],en:['Our introduction video','Grow your company with NSCS'],ar:['فيديو التعريف','مع NSCS تنمو شركتكم']}[DIL]||['Tanıtım videomuz',''];
   return `<section id="tvid" dir="ltr"><h4>${Y[0]}</h4><p>${Y[1]}</p><div class="tvk"><video controls playsinline loop preload="metadata" poster="tanitim-kapak.jpg" controlslist="nodownload" src="https://nscstr.com/tanitim.mp4?v=3" onerror="if(!this._y){this._y=1;this.src='tanitim.mp4';this.load();this.play().catch(()=>{});}"></video></div></section>`;
 }
 function altBant(){
