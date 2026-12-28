@@ -544,7 +544,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-28T22:01:00.423Z';
+const SURUM_ISO='2026-12-28T22:17:29.793Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1207,10 +1207,10 @@ function altBant(){
 }
 function panel(kap){
   kap=kap||'panel';const ana=kap==='panel'||kap==='hepsi',G=ana?'hepsi':kap,ic=f=>"";
-  const T_=kap==='misir'?[]:D.turk,M=kap==='turk'?[]:D.misir,H=T_.concat(M),say=(l,k)=>l.filter(FILTRE[k][1]).length;
+  const A=kap==='acente',T_=A?D.acente.filter(f=>ulkesi(f)==='turk'):kap==='misir'?[]:D.turk,M=A?D.acente.filter(f=>ulkesi(f)!=='turk'):kap==='turk'?[]:D.misir,H=T_.concat(M),say=(l,k)=>l.filter(FILTRE[k][1]).length;
   panelSon=kap==='panel'?null:{s:kap,t:D.turk,m:D.misir,a:D.acente};
   const kart=(g,f,n,ad,ik)=>`<button data-g="${g}" data-f="${f}"><i data-ik="${ik}">${ik}</i><strong data-say="${n}">${n}</strong><span>${T(ad)}</span></button>`;
-  if(kap==='acente'){const A=D.acente,ak=(f,n,ad,ik)=>kart('acente',f,n,ad,ik);$('#panel').innerHTML='<div class="hero">'+ak('',A.length,'Acente / mümessil','◆')+ak('mail',say(A,'mail'),'E-postası olan','✉')+ak('tel',say(A,'tel'),'Telefonu olan firma','☎')+ak('musteri',say(A,'musteri'),'Kime çalıştığı bilinen','🤝')+ak('yetkili',say(A,'yetkili'),'Yetkilisi bilinen','👤')+'</div>';return;}
+  const heroA=A?(()=>{const ak=(f,n,ad,ik)=>kart('acente',f,n,ad,ik);return '<div class="hero">'+ak('',H.length,'Acente / mümessil','◆')+ak('mail',say(H,'mail'),'E-postası olan','✉')+ak('tel',say(H,'tel'),'Telefonu olan firma','☎')+ak('musteri',say(H,'musteri'),'Kime çalıştığı bilinen','🤝')+ak('yetkili',say(H,'yetkili'),'Yetkilisi bilinen','👤')+'</div>';})():'';
   const mini=(g,f,n,ad)=>`<button class="${g==='turk'?'tr':''}" data-g="${g}" data-f="${f}"><strong data-say="${n}">${n}</strong>${T(ad)}</button>`;
   const heroT='<div class="hero t">'+kart('turk','',T_.length,'Türk firması','★')+kart('turk','tekstil',say(T_,'tekstil'),'Türk tekstil firması','🧵')+kart('turk','faal',say(T_,'faal'),'Faaliyette olduğu bilinen Türk firması','✔')+ic(()=>kart('turk','musteri',say(T_,'musteri'),'Kime çalıştığı bilinen','🤝')+kart('turk','kapasite',say(T_,'kapasite'),'Kapasitesi bilinen firma','⚙'))+'</div>';
   const heroM='<div class="hero m">'+kart('misir','',M.length,'Mısır firması','▲')+kart('misir','mail',say(M,'mail'),'E-postası olan','✉')+kart('misir','tel',say(M,'tel'),'Telefonu olan firma','☎')+ic(()=>kart('misir','musteri',say(M,'musteri'),'Kime çalıştığı bilinen','🤝')+kart('misir','kapasite',say(M,'kapasite'),'Kapasitesi bilinen firma','⚙'))+'</div>';
@@ -1232,7 +1232,7 @@ function panel(kap){
     +pay.map(([k,n],i)=>`<li class="bar-li" data-g="${G}" data-u="${esc(k)}"><i style="background:${R[i]}"></i>${esc(T(k))}<b>${n}</b></li>`).join('')+'</ul></div></div>';
   const isKolu=cubuk('İş kolları',grupSay(GRUPLAR.map(g=>g[0])).sort((a,c)=>c[1]-a[1]),'u');
   const sektorler=cubuk('Sektörler',sektorListesi(H).filter(x=>!x[2]).map(x=>[x[0],x[1]]).sort((a,c)=>c[1]-a[1]),'u');
-  $('#panel').innerHTML=(kap==='turk'?heroT+miniT:kap==='misir'?heroM+miniM:hero+kucukler)+'<div class="kutular">'+bolge+halka+isKolu+sektorler+'</div>';
+  $('#panel').innerHTML=A?heroA+'<div class="kutular">'+bolge+(musteriSay(H).length?cubuk('Kimlere çalışıyorlar',musteriSay(H).slice(0,12),'m'):'')+sektorler+'</div>':(kap==='turk'?heroT+miniT:kap==='misir'?heroM+miniM:hero+kucukler)+'<div class="kutular">'+bolge+halka+isKolu+sektorler+'</div>';
   if(kap==='panel')altKur($('#panel'));
   // sayilar yukari saysin
   const ogeler=[...document.querySelectorAll('#panel [data-say]')],t0=performance.now();
