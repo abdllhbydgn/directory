@@ -543,7 +543,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-28T22:31:22.313Z';
+const SURUM_ISO='2026-12-28T22:32:55.247Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -2297,5 +2297,5 @@ document.addEventListener('change',async e=>{
 const bekle=setInterval(()=>{if(!window.firebase||!firebase.apps.length||!firebase.auth||!firebase.firestore)return;clearInterval(bekle);db=firebase.firestore();firebase.auth().onAuthStateChanged(kur);},500);
 })();
 </script><style>/* telefonda parmakla basilacak yerler buyuk */
-@media screen and (max-width:900px){#cipler .cip{font-size:12.5px;min-height:36px;padding:6px 12px}#cipler>span{font-size:12px}#altsayfa .as-s button,#altsayfa .as-s a,.as-s button,.as-s a.il{min-height:36px;display:flex;align-items:center}#uk_unut{min-height:40px;padding:8px 14px}}</style>
+@media screen and (max-width:900px){#cipler .cip{font-size:12.5px;min-height:36px;padding:6px 12px}#cipler>span{font-size:12px}#altsayfa .as-s button,#altsayfa .as-s a,.as-s button,.as-s a.il{min-height:36px;display:flex;align-items:center}#uk_unut{min-height:40px;padding:8px 14px}#ul .s button{margin-top:4px;margin-bottom:4px}}</style>
 </body></html>
