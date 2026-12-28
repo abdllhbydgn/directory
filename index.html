@@ -483,6 +483,10 @@ body.acik #altsayfa .as-o,body:not(.uye) #altsayfa .as-uye{display:none}
 @keyframes ik-don{to{transform:rotate(360deg)}}@keyframes ik-zip{50%{transform:translateY(-10px)}}@keyframes ik-cev{50%{transform:scaleX(-1) scale(1.15)}}
 @keyframes ik-el{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg) scale(1.1)}}@keyframes ik-sal{50%{transform:translateY(-6px) scale(1.08)}}
 @keyframes ik-duman{0%{opacity:0;transform:translateY(8px) scale(.5)}30%{opacity:.9}100%{opacity:0;transform:translateY(-18px) scale(1.5)}}
+.hero i[data-ik="☎"]{animation:ik-cal 1.6s ease-in-out infinite}
+.hero i[data-ik="✉"]{animation:ik-uc 2s ease-in-out infinite}
+@keyframes ik-cal{0%,50%,100%{transform:rotate(0)}6%,18%,30%{transform:rotate(-16deg)}12%,24%,36%{transform:rotate(16deg)}}
+@keyframes ik-uc{50%{transform:translate(-6px,-9px) rotate(-8deg) scale(1.08)}}
 </style></head><body>
 <div id="giris">
   <div class="diller"><button data-dil="tr">TR</button><button data-dil="en">EN</button><button data-dil="ar">AR</button></div>
@@ -529,7 +533,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-28T21:54:15.448Z';
+const SURUM_ISO='2026-12-28T21:55:31.829Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
