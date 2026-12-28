@@ -469,6 +469,19 @@ body.acik #altsayfa .as-o,body:not(.uye) #altsayfa .as-uye{display:none}
 @media(max-width:1250px){#altsayfa .as-s,body.uye #altsayfa .as-s{grid-template-columns:repeat(3,minmax(0,1fr))}#altsayfa .as-ekle{grid-column:span 2}body.uye #altsayfa .as-ekle{grid-column:1/-1}}
 @media(max-width:700px){#altsayfa .as-s,body.uye #altsayfa .as-s{grid-template-columns:repeat(2,minmax(0,1fr))}#altsayfa .as-ekle,body.uye #altsayfa .as-ekle{grid-column:1/-1}}
 @media print{#altsayfa{display:none!important}}
+
+/* kart ikonlari hareketli */
+.hero i{opacity:.3;line-height:1.2;transform-origin:50% 50%;animation:ik-sal 2.4s ease-in-out infinite}
+.hero i[data-ik="★"],.hero i[data-ik="⚙"]{animation:ik-don 5s linear infinite}
+.hero i[data-ik="▲"]{animation:ik-zip 1.8s ease-in-out infinite}
+.hero i[data-ik="◆"]{animation:ik-cev 2.6s ease-in-out infinite}
+.hero i[data-ik="🤝"]{animation:ik-el 1.4s ease-in-out infinite;opacity:.55}
+.hero i[data-ik="🏭"]{animation:none;opacity:.45}
+.hero i[data-ik="🏭"]::before,.hero i[data-ik="🏭"]::after{content:"";position:absolute;left:12px;top:8px;width:11px;height:11px;border-radius:50%;background:#fff;opacity:0;animation:ik-duman 2s ease-out infinite}
+.hero i[data-ik="🏭"]::after{animation-delay:1s;width:15px;height:15px}
+@keyframes ik-don{to{transform:rotate(360deg)}}@keyframes ik-zip{50%{transform:translateY(-10px)}}@keyframes ik-cev{50%{transform:scaleX(-1) scale(1.15)}}
+@keyframes ik-el{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg) scale(1.1)}}@keyframes ik-sal{50%{transform:translateY(-6px) scale(1.08)}}
+@keyframes ik-duman{0%{opacity:0;transform:translateY(8px) scale(.5)}30%{opacity:.9}100%{opacity:0;transform:translateY(-18px) scale(1.5)}}
 </style></head><body>
 <div id="giris">
   <div class="diller"><button data-dil="tr">TR</button><button data-dil="en">EN</button><button data-dil="ar">AR</button></div>
@@ -515,7 +528,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-28T21:41:19.057Z';
+const SURUM_ISO='2026-12-28T21:54:16.053Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1180,7 +1193,7 @@ function panel(kap){
   kap=kap||'panel';const ana=kap==='panel'||kap==='hepsi',G=ana?'hepsi':kap,ic=f=>f();
   const T_=kap==='misir'?[]:D.turk,M=kap==='turk'?[]:D.misir,H=T_.concat(M),say=(l,k)=>l.filter(FILTRE[k][1]).length;
   panelSon=kap==='panel'?null:{s:kap,t:D.turk,m:D.misir};
-  const kart=(g,f,n,ad,ik)=>`<button data-g="${g}" data-f="${f}"><i>${ik}</i><strong data-say="${n}">${n}</strong><span>${T(ad)}</span></button>`;
+  const kart=(g,f,n,ad,ik)=>`<button data-g="${g}" data-f="${f}"><i data-ik="${ik}">${ik}</i><strong data-say="${n}">${n}</strong><span>${T(ad)}</span></button>`;
   const mini=(g,f,n,ad)=>`<button class="${g==='turk'?'tr':''}" data-g="${g}" data-f="${f}"><strong data-say="${n}">${n}</strong>${T(ad)}</button>`;
   const heroT='<div class="hero t">'+kart('turk','',T_.length,'Türk firması','★')+kart('turk','tekstil',say(T_,'tekstil'),'Türk tekstil firması','🧵')+kart('turk','faal',say(T_,'faal'),'Faaliyette olduğu bilinen Türk firması','✔')+ic(()=>kart('turk','musteri',say(T_,'musteri'),'Kime çalıştığı bilinen','🤝')+kart('turk','kapasite',say(T_,'kapasite'),'Kapasitesi bilinen firma','⚙'))+'</div>';
   const heroM='<div class="hero m">'+kart('misir','',M.length,'Mısır firması','▲')+kart('misir','mail',say(M,'mail'),'E-postası olan','✉')+kart('misir','tel',say(M,'tel'),'Telefonu olan firma','☎')+ic(()=>kart('misir','musteri',say(M,'musteri'),'Kime çalıştığı bilinen','🤝')+kart('misir','kapasite',say(M,'kapasite'),'Kapasitesi bilinen firma','⚙'))+'</div>';
