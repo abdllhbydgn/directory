@@ -543,7 +543,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-29T16:31:38.480Z';
+const SURUM_ISO='2026-12-29T16:33:27.865Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -2209,7 +2209,7 @@ const M={
  emin:['{ad} üyelikten silinsin mi? Rehbere erişimi hemen kesilir.','Delete {ad} from the members? Access to the directory is cut immediately.','هل تريد حذف {ad} من الأعضاء؟ سيتوقف وصوله إلى الدليل فوراً.'],toplam:['Toplam','Total','الإجمالي'],yeni:['yeni','new','جديد'],oldu:['Yapılamadı: yetki yok.','Failed: no permission.','فشل: لا توجد صلاحية.']
 };
 const m=k=>M[k][DIL==='en'?1:DIL==='ar'?2:0];
-let suz='all',db=null,liste=[],durum='',anahtar=null,birak=null,dugme=null,pencere=null,geldi=false,bakildi=false;
+let suz='all',db=null,liste=[],durum='',anahtar=null,birak=null,dugme=null,pencere=null,geldi=false,bakildi=false;try{liste=JSON.parse(localStorage.getItem('fr_uye_liste'))||[];}catch(e){}
 const css=document.createElement('style');css.textContent=`
 #ul{position:fixed;inset:0;z-index:100000;background:rgba(12,47,56,.55);display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto}
 #ul .k{background:#fff;color:#0d2b33;border-radius:16px;width:100%;max-width:864px;padding:20px}
@@ -2253,9 +2253,9 @@ const suzAra=()=>{if(!pencere)return;const q=sade(ara).trim(),r=q.replace(/[\s+(
 function ciz2(){
   const odak=document.activeElement?.id==='ul_ara';
   etiket();if(!pencere)return;
-  if(!geldi||!bakildi){pencere.innerHTML=`<div class="k"><h2>${m('uyeler')}</h2><p>${DIL==='en'?'Loading…':DIL==='ar'?'جارٍ التحميل…':'Yükleniyor…'}</p><p style="text-align:end"><button type="button" data-ul="cik">${m('cik')}</button></p></div>`;return;}
+  if(!geldi&&!liste.length){pencere.innerHTML=`<div class="k"><h2>${m('uyeler')}</h2><p>${DIL==='en'?'Loading…':DIL==='ar'?'جارٍ التحميل…':'Yükleniyor…'}</p><p style="text-align:end"><button type="button" data-ul="cik">${m('cik')}</button></p></div>`;return;}
   const ad={pending:m('bekliyor'),approved:m('onayli'),disabled:m('kapali')},sira={pending:0,approved:1,disabled:2};
-  pencere.innerHTML=`<div class="k"><h2>${m('uyeler')}</h2><div class="oz"><button type="button" data-ul="f_all" class="${suz==='all'?'on':''}">${m('toplam')} <b>${liste.length}</b></button><button type="button" data-ul="f_pending" class="p ${suz==='pending'?'on':''}">${m('bekliyor')} <b>${liste.filter(x=>x.status==='pending').length}</b></button><button type="button" data-ul="f_approved" class="a ${suz==='approved'?'on':''}">${m('onayli')} <b>${liste.filter(x=>x.status==='approved').length}</b></button><button type="button" data-ul="f_paid" class="g ${suz==='paid'?'on':''}">💰 ${m('odeme')} <b>${liste.filter(odedi).length}</b></button><button type="button" data-ul="f_disabled" class="c ${suz==='disabled'?'on':''}">${m('kapali')} <b>${liste.filter(x=>x.status==='disabled').length}</b></button></div>${durum==='kurulum'?`<div class="an">${m('kurulum')}</div>`:`<div class="an"><span>${anahtar?m('anahtarVar'):m('anahtarYok')}</span><input type="search" id="ul_ara" autocomplete="off" value="${esc(ara)}" placeholder="🔍 ${DIL==='en'?'Type a member name':DIL==='ar'?'اكتب اسم العضو':'Üye adı yazın'}"><label><button type="button" data-ul="sec" class="${anahtar?'':'o'}">${m('sec')}</button><input type="file" id="ul_dosya" accept=".txt" hidden></label></div>`
+  pencere.innerHTML=`<div class="k"><h2>${m('uyeler')}</h2><div class="oz"><button type="button" data-ul="f_all" class="${suz==='all'?'on':''}">${m('toplam')} <b>${liste.length}</b></button><button type="button" data-ul="f_pending" class="p ${suz==='pending'?'on':''}">${m('bekliyor')} <b>${liste.filter(x=>x.status==='pending').length}</b></button><button type="button" data-ul="f_approved" class="a ${suz==='approved'?'on':''}">${m('onayli')} <b>${liste.filter(x=>x.status==='approved').length}</b></button><button type="button" data-ul="f_paid" class="g ${suz==='paid'?'on':''}">💰 ${m('odeme')} <b>${liste.filter(odedi).length}</b></button><button type="button" data-ul="f_disabled" class="c ${suz==='disabled'?'on':''}">${m('kapali')} <b>${liste.filter(x=>x.status==='disabled').length}</b></button></div>${durum==='kurulum'?`<div class="an">${m('kurulum')}</div>`:`<div class="an"><span>${!bakildi?'…':anahtar?m('anahtarVar'):m('anahtarYok')}</span><input type="search" id="ul_ara" autocomplete="off" value="${esc(ara)}" placeholder="🔍 ${DIL==='en'?'Type a member name':DIL==='ar'?'اكتب اسم العضو':'Üye adı yazın'}"><label><button type="button" data-ul="sec" class="${anahtar?'':'o'}">${m('sec')}</button><input type="file" id="ul_dosya" accept=".txt" hidden></label></div>`
   +(liste.length?[...liste].filter(suzOk).sort((a,b)=>(isteyen(a)||yeniHak(a)?-1:odedi(a)?9:sira[a.status])-(isteyen(b)||yeniHak(b)?-1:odedi(b)?9:sira[b.status])).map(x=>`<div class="s"><div class="bi"><span class="c1" title="${esc(x.ad||'')}"><b>${esc(x.ad||'—')}</b><span class="r st ${x.status}">${ad[x.status]||''}</span>${x.status==='approved'&&x.ozellik?`<span class="r approved">${m('ozAcik')}</span>`:''}${isteyen(x)?`<span class="r">${m('istedi')}</span>`:''}${yeniHak(x)?`<span class="r disabled">${m('yeniHak')}</span>`:''}${odedi(x)?'<span class="cip1">💰</span>':''}${x.oturum?.engel?'<b title="Cihaz sınırı">⛔</b>':''}${girisSatir(x).includes('⚠')?`<span class="cip1" title="${esc(girisSatir(x).replace(/<[^>]*>/g,''))}">⚠️</span>`:''}</span><span class="c2" title="${esc(x.firma||'')}">${esc(kisaUnvan(x.firma))}</span><span class="c3" dir="ltr" title="${esc(x.tel||'')}">${esc(x.tel||'')}</span><span class="c4" dir="ltr" title="${esc(x.email||'')}">${esc(x.email||'')}</span><span class="c5">${odemeSatir(x)}${hakSatir(x)}${girisSatir(x)}</span></div><div>${x.status==='approved'?`<button type="button" data-ul="hak" data-id="${esc(x.id)}" aria-expanded="${acik===x.id}" style="background:#134f63;border-color:#134f63;color:#fff">🔑 ${hk('dugme')} ${acik===x.id?'▴':'▾'}</button> <button type="button" ${x.ozellik?'':'class="o"'} data-ul="${x.ozellik?'oz0':'oz1'}" data-id="${esc(x.id)}">${m(x.ozellik?'ozKapat':'ozAc')}</button> ${x.istek&&odedi(x)&&hakSayi(x)<1?`<button type="button" ${x.istek?'class="o"':''} data-ul="hakVer" data-id="${esc(x.id)}">${m('hakVer')}</button> `:''}${isteyen(x)||yeniHak(x)?`<button type="button" data-ul="ozRed" data-id="${esc(x.id)}">${m('ozRed')}</button> `:''}<button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('kapat')}</button>`:`<button type="button" class="o" data-ul="onayla" data-id="${esc(x.id)}">${m('onayla')}</button>`}${x.status==='pending'?` <button type="button" data-ul="kapat" data-id="${esc(x.id)}">${m('reddet')}</button>`:''} <button type="button" data-ul="duzenle" data-id="${esc(x.id)}">${m('duz')}</button> <button type="button" class="sl" data-ul="sil" data-id="${esc(x.id)}">${m('sil')}</button></div>${hakPanel(x)}</div>`).join(''):`<p>${m('yok')}</p>`)}<p style="text-align:end"><button type="button" data-ul="cik">${m('cik')}</button></p></div>`;
   suzAra();if(odak){const i=pencere.querySelector('#ul_ara');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}}
 }
@@ -2276,16 +2276,29 @@ function ac(){pencere=document.createElement('div');pencere.id='ul';document.bod
 function sonSayi(){try{return localStorage.getItem('fr_uye_say');}catch(e){return null;}}
 function yerlestir(){if(dugme)return;const yer=document.querySelector('#tara');if(!yer)return;dugme=document.createElement('button');dugme.type='button';dugme.className='btn';dugme.id='ul_ac';yer.after(dugme);etiket();}
 yerlestir();
+// engellenen cihaz denemesi: yonetici sayfasi acikken aninda uyari penceresi ve bildirim
+function engelUyar(){
+  let g={};try{g=JSON.parse(localStorage.getItem('fr_engel_goruldu'))||{};}catch(e){}
+  const yeni=liste.filter(x=>x.oturum?.engel?.t&&g[x.id]!==x.oturum.engel.t);
+  let k=document.getElementById('ul_engel');
+  if(!yeni.length){k?.remove();return;}
+  const metin=x=>(x.ad||x.email||'—')+' · '+(x.oturum.engel.u||'')+' · '+new Date(x.oturum.engel.t).toLocaleString(DIL==='en'?'en-GB':DIL==='ar'?'ar-EG':'tr-TR',{dateStyle:'short',timeStyle:'short'});
+  try{if(window.Notification?.permission==='granted')yeni.forEach(x=>{if(!bildirilen.has(x.id+x.oturum.engel.t)){bildirilen.add(x.id+x.oturum.engel.t);new Notification('⛔ Firma Rehberi',{body:metin(x),tag:x.id});}});}catch(e){}
+  if(!k){k=document.createElement('div');k.id='ul_engel';k.setAttribute('role','alertdialog');k.style.cssText="position:fixed;inset-inline-end:16px;bottom:16px;z-index:100002;width:min(380px,calc(100vw - 32px));background:#b42318;color:#fff;border-radius:14px;padding:16px;font:400 14px/1.6 'Segoe UI';box-shadow:0 8px 30px rgba(0,0,0,.35)";document.body.appendChild(k);}
+  k.innerHTML='<b style="font-size:16px">⛔ '+(DIL==='en'?'Login from another device blocked':DIL==='ar'?'تم منع دخول من جهاز آخر':'Başka cihazdan giriş engellendi')+'</b>'+yeni.map(x=>'<div>'+esc(metin(x))+'</div>').join('')+'<button type="button" style="margin-top:10px;border:0;border-radius:9px;background:#fff;color:#b42318;font:700 14px Segoe UI;padding:8px 18px;cursor:pointer">'+(DIL==='en'?'Seen':DIL==='ar'?'تم':'Gördüm')+'</button>';
+  k.querySelector('button').onclick=()=>{yeni.forEach(x=>g[x.id]=x.oturum.engel.t);try{localStorage.setItem('fr_engel_goruldu',JSON.stringify(g));}catch(e){}k.remove();};
+}
+const bildirilen=new Set();
 function kur(u){
   if(birak){birak();birak=null;}
-  if(!u){pencere?.remove();pencere=null;liste=[];geldi=bakildi=false;return;}
+  if(!u){pencere?.remove();pencere=null;liste=[];geldi=bakildi=false;try{localStorage.removeItem('fr_uye_liste');}catch(e){}return;}
   yerlestir();if(!dugme)return;if(pencere)anahtarBak(); // Yenile dugmesinin yani
   etiket();
-  birak=db.collection('fr_users').onSnapshot(q=>{durum='';geldi=true;liste=[];q.forEach(d=>liste.push({id:d.id,...d.data()}));try{localStorage.setItem('fr_uye_say',liste.length);}catch(e){}ciz2();window.__hu=1;},()=>{window.__hu=1;geldi=true;durum='kurulum';liste=[];ciz2();});
+  birak=db.collection('fr_users').onSnapshot(q=>{durum='';geldi=true;liste=[];q.forEach(d=>liste.push({id:d.id,...d.data()}));try{localStorage.setItem('fr_uye_say',liste.length);localStorage.setItem('fr_uye_liste',JSON.stringify(liste));}catch(e){}ciz2();engelUyar();window.__hu=1;},()=>{window.__hu=1;geldi=true;durum='kurulum';liste=[];ciz2();});
 }
 document.addEventListener('click',async e=>{
   if(e.target.closest?.('[data-dil]'))return setTimeout(ciz2);
-  if(e.target.closest?.('#ul_ac'))return ac();
+  if(e.target.closest?.('#ul_ac')){try{if(window.Notification?.permission==='default')Notification.requestPermission();}catch(h){}return ac();}
   if(pencere&&e.target===pencere){pencere.remove();pencere=null;return;}
   const t=e.target.closest?.('[data-ul]');if(!t)return;
   e.stopPropagation();
@@ -2293,6 +2306,7 @@ document.addEventListener('click',async e=>{
   if(is==='cihazSifirla'){try{await ref.update({'oturum.cihazlar':[],'oturum.engel':firebase.firestore.FieldValue.delete()});}catch(h){alert(m('oldu'));}return;}
   if(is==='hak'){acik=acik===t.dataset.id?null:t.dataset.id;ciz2();return;}
   if(is.startsWith('f_')){suz=is.slice(2);ciz2();return;}
+  if(!geldi&&is!=='cik'&&is!=='hak')return alert(DIL==='en'?'The list is updating, try again in a few seconds.':DIL==='ar'?'يتم تحديث القائمة، حاول بعد ثوانٍ.':'Liste güncelleniyor, birkaç saniye sonra tekrar deneyin.');
   const ref=t.dataset.id&&db.collection('fr_users').doc(t.dataset.id);
   if(is==='cik'){pencere.remove();pencere=null;return;}
   if(is==='sec')return $('#ul_dosya').click();
