@@ -543,7 +543,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-29T15:36:55.678Z';
+const SURUM_ISO='2026-12-29T15:51:55.999Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -2216,6 +2216,7 @@ const css=document.createElement('style');css.textContent=`
 #ul h2{margin:0 0 12px;font-size:20px}#ul .an{background:#eef4f5;border-radius:10px;padding:12px;font-size:13.5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
 #ul .s{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid #e2ecee;padding:12px 0}
 #ul .s div:first-child{min-width:0;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}#ul .r{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:2px 9px;margin-inline-start:6px;background:#fff2e2;color:#c25e00}
+@media(min-width:901px){#ul .s{align-items:flex-start}#ul .s>div:first-child{flex:1 1 200px}#ul .s>div:nth-child(2){flex:0 1 auto;max-width:calc(100% - 214px);text-align:end}#ul .s>div:nth-child(2) button{margin-bottom:4px}}
 #ul .r.approved{background:#e4f6ea;color:#15803d}#ul .r.disabled{background:#fdecec;color:#b42318}
 #ul button{border:1px solid #cfdee2;background:#fff;color:#124e5c;border-radius:9px;padding:8px 12px;font:700 13px 'Segoe UI';cursor:pointer}#ul button.sl{color:#b42318;border-color:#f3c5c1;background:#fff5f4}#ul button.o{background:#ff7f00;border-color:#ff7f00;color:#fff}
 .ul-n{display:inline-block;min-width:22px;padding:0 8px;margin-inline-start:6px;border-radius:20px;background:#fff;color:#0c2f38;font:800 13px/22px 'Segoe UI';text-align:center;vertical-align:middle}
