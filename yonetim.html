@@ -543,7 +543,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-29T15:29:27.779Z';
+const SURUM_ISO='2026-12-29T15:32:07.377Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -2252,7 +2252,7 @@ function duzenle(id){
   f.querySelector('button[type=button]').onclick=()=>ort.remove();
   f.onsubmit=async e=>{e.preventDefault();const v=a=>f.elements[a].value.trim();try{await db.collection('fr_users').doc(id).update({ad:v('ad'),firma:v('firma'),tel:v('tel')});ort.remove();}catch(h){alert(m('oldu'));}};
 }
-async function anahtarBak(){try{const s=await db.collection('fr_config').doc('anahtar').get();anahtar=s.exists?s.data().k:null;}catch(e){anahtar=null;}bakildi=true;ciz2();}
+async function anahtarBak(){if(!db||!firebase.auth().currentUser)return;try{const s=await db.collection('fr_config').doc('anahtar').get();anahtar=s.exists?s.data().k:null;}catch(e){anahtar=null;}bakildi=true;ciz2();}
 function ac(){pencere=document.createElement('div');pencere.id='ul';document.body.appendChild(pencere);ciz2();anahtarBak();}
 // dugme menuyle birlikte hemen gorunur; buluttan yanit beklemez (sayi: son bilinen)
 function sonSayi(){try{return localStorage.getItem('fr_uye_say');}catch(e){return null;}}
@@ -2261,7 +2261,7 @@ yerlestir();
 function kur(u){
   if(birak){birak();birak=null;}
   if(!u){pencere?.remove();pencere=null;liste=[];geldi=bakildi=false;return;}
-  yerlestir();if(!dugme)return; // Yenile dugmesinin yani
+  yerlestir();if(!dugme)return;if(pencere)anahtarBak(); // Yenile dugmesinin yani
   etiket();
   birak=db.collection('fr_users').onSnapshot(q=>{durum='';geldi=true;liste=[];q.forEach(d=>liste.push({id:d.id,...d.data()}));try{localStorage.setItem('fr_uye_say',liste.length);}catch(e){}ciz2();window.__hu=1;},()=>{window.__hu=1;geldi=true;durum='kurulum';liste=[];ciz2();});
 }
