@@ -544,7 +544,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-29T16:11:59.277Z';
+const SURUM_ISO='2026-12-29T16:16:05.768Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -2298,16 +2298,40 @@ async function kilitAc(k64,prof,ek){
 // ---- tek cihaz / tek oturum: ayni hesapla baska cihazdan girilince eski oturum kapanir; giris kaydi tutulur ----
 const cid=()=>{try{let v=localStorage.getItem('fr_cihaz');if(!v){v=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('fr_cihaz',v);}return v;}catch(e){return 'x'+Math.random().toString(16).slice(2,12);}};
 const cihazAdi=()=>{const t=navigator.userAgent;return (/Edg\//.test(t)?'Edge':/OPR\//.test(t)?'Opera':/Chrome\//.test(t)?'Chrome':/Firefox\//.test(t)?'Firefox':/Safari\//.test(t)?'Safari':'?')+' · '+(/Windows/.test(t)?'Windows':/Android/.test(t)?'Android':/iPhone|iPad/.test(t)?'iOS':/Mac OS/.test(t)?'Mac':/Linux/.test(t)?'Linux':'?');};
+// cihaz siniri: bir uyelik 2 bilgisayar + 1 telefon; liste oturum.cihazlar icinde (uye yalniz oturum ve girisler yazabilir)
+const SINIR={pc:2,tel:1};
+const cihazTuru=()=>/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)?'tel':'pc';
+const UY={baska:['Oturumunuz kapatıldı','Bu üyelikle başka bir cihazdan giriş yapıldı. Üyelik aynı anda yalnız tek cihazda kullanılabilir.','Your session was closed','This membership was used on another device. It can be open on only one device at a time.','تم إغلاق جلستك','تم الدخول بهذه العضوية من جهاز آخر. يمكن استخدام العضوية على جهاز واحد فقط في الوقت نفسه.'],
+cihaz:['Bu cihaz kayıtlı değil','Üyeliğiniz 2 bilgisayar ve 1 telefonda kullanılabilir. Cihaz değiştirdiyseniz yöneticiye yazın: info@nscstr.com','This device is not registered','Your membership works on 2 computers and 1 phone. If you changed a device, write to the administrator: info@nscstr.com','هذا الجهاز غير مسجل','تعمل عضويتك على حاسوبين وهاتف واحد. إذا غيرت جهازك فاكتب إلى المسؤول: info@nscstr.com']};
+function uyariEkrani(){
+  let t=null;try{t=sessionStorage.getItem('fr_uyari');}catch(e){}
+  if(!UY[t]||document.getElementById('fr_uyari'))return;
+  const i=DIL==='en'?2:DIL==='ar'?4:0,d=document.createElement('div');d.id='fr_uyari';d.setAttribute('role','alertdialog');if(DIL==='ar')d.dir='rtl';
+  d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0c2f38;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font:400 17px/1.6 Segoe UI,sans-serif';
+  d.innerHTML='<div style="font-size:54px">'+(t==='cihaz'?'⛔':'🔒')+'</div><h2 style="margin:10px 0;font-size:24px">'+UY[t][i]+'</h2><p style="margin:0;max-width:420px">'+UY[t][i+1]+'</p><button type="button" style="margin-top:22px;border:0;border-radius:10px;background:#ff7f00;color:#fff;font:700 16px Segoe UI;padding:12px 28px;cursor:pointer">'+(DIL==='en'?'OK':DIL==='ar'?'حسناً':'Tamam')+'</button>';
+  d.querySelector('button').onclick=()=>{try{sessionStorage.removeItem('fr_uyari');}catch(e){}d.remove();};
+  document.body.appendChild(d);
+}
+async function uyariylaCik(t){oturumTamam=false;try{sessionStorage.setItem('fr_uyari',t);}catch(e){}kopyaSil();uyariEkrani();try{await auth.signOut();}catch(e){}location.reload();}
+setTimeout(uyariEkrani,600);
 let oturumTamam=false;
 async function oturumKur(ref,prof){
   try{
     const id=cid(),simdi=new Date().toISOString(),o=prof.oturum||{},g=(Array.isArray(prof.girisler)?prof.girisler:[]).filter(x=>x&&x.t).slice(-19);
+    const liste=(Array.isArray(o.cihazlar)?o.cihazlar:[]).filter(x=>x&&x.c),kayit=liste.find(x=>x.c===id),tur=cihazTuru();
+    if(!kayit&&liste.filter(x=>x.tur===tur).length>=SINIR[tur]){
+      // engellenen deneme yoneticiye gorunsun
+      try{await ref.update({oturum:{...o,id:o.id||'-',engel:{t:simdi,u:cihazAdi()}}});}catch(e){}
+      await uyariylaCik('cihaz');return false;
+    }
     const son=g.length?Date.parse(g[g.length-1].t):0;
-    if(o.id===id&&Date.now()-son<6*3600*1000){oturumTamam=true;return;}
+    if(o.id===id&&kayit&&Date.now()-son<6*3600*1000){oturumTamam=true;return true;}
     g.push({t:simdi,c:id,u:cihazAdi()});
-    await ref.update({oturum:{id,t:simdi,u:cihazAdi()},girisler:g});
+    const cihazlar=[...liste.filter(x=>x.c!==id),{c:id,tur,u:cihazAdi(),t:simdi}];
+    await ref.update({oturum:{id,t:simdi,u:cihazAdi(),cihazlar,...(o.engel?{engel:o.engel}:{})},girisler:g});
     oturumTamam=true;
   }catch(e){oturumTamam=false;} // kural henuz yayinda degilse sayfa eskisi gibi calisir
+  return true;
 }
 async function dene(){
   if(deneniyor||acildi)return;
@@ -2339,7 +2363,7 @@ async function denetle(u,ref,kp){
     const prof=s.exists?s.data():null;
     if(!prof||prof.status!=='approved'||prof.ozellik!==true||!a.exists)return reddet();
     inen=inenOku(prof);istekVar=!!prof.istek;dogrulandi=true;
-    await oturumKur(ref,prof);izleKur(ref);
+    if(!await oturumKur(ref,prof))return;izleKur(ref);
     const veri=await fetch('veri.sifreli',{cache:'no-cache'}).then(r=>r.ok?r.text():null).catch(()=>null);
     if(!veri)return;
     const k=a.data().k,ek=a.data().ek||null;
@@ -2348,7 +2372,7 @@ async function denetle(u,ref,kp){
     if(veri!==kp.veri||k!==kp.k||JSON.stringify(ek)!==JSON.stringify(kp.ek))bildir(DIL==='ar'?'تم تحديث القائمة، أعد التحميل':DIL==='en'?'List updated, please refresh':'Liste güncellendi, yenileyin');
   }catch(e){if(izinYok(e))return reddet();setTimeout(()=>denetle(u,ref,kp),10000);}
 }
-function izleKur(ref){izle=ref.onSnapshot(s=>{const d=s.data();if(d?.status!=='approved'||!!d.ozellik!==acik)return kopyaSil(),location.reload();if(oturumTamam&&d.oturum&&d.oturum.id&&d.oturum.id!==cid()){oturumTamam=false;try{alert(m('digerYer'));}catch(e){}return auth.signOut().then(()=>location.reload());}istekVar=!!d.istek;const h=acik?inenOku(d):[];if(h.length<inen.length&&destek?.dataset.yeni){destekKapat();bildir(m('hGeldi'));}inen=h;},()=>{});}
+function izleKur(ref){izle=ref.onSnapshot(s=>{const d=s.data();if(d?.status!=='approved'||!!d.ozellik!==acik)return kopyaSil(),location.reload();if(oturumTamam&&d.oturum&&d.oturum.id&&d.oturum.id!==cid()){return uyariylaCik('baska');}istekVar=!!d.istek;const h=acik?inenOku(d):[];if(h.length<inen.length&&destek?.dataset.yeni){destekKapat();bildir(m('hGeldi'));}inen=h;},()=>{});}
 async function dene0(){
   const u=kullanici,ref=db.collection('fr_users').doc(u.uid);
   if(izle){izle();izle=null;}
@@ -2368,7 +2392,7 @@ async function dene0(){
     return;
   }
   await kilitAc(anahtar,prof,ek);
-  if(prof?.status==='approved'&&!ICERDE){window.FR_UYE={ad:prof.ad||'',firma:prof.firma||'',email:u.email||''};await oturumKur(ref,prof);}
+  if(prof?.status==='approved'&&!ICERDE){window.FR_UYE={ad:prof.ad||'',firma:prof.firma||'',email:u.email||''};if(!await oturumKur(ref,prof))return;}
   // uyeligi kapatilan kisinin acik sayfasi da kapanir
   if(prof?.status==='approved'&&!ICERDE)izleKur(ref);
   if(acildi&&!ICERDE)metinSoz.then(v=>kopyaYaz(u.uid,prof,anahtar,ek,v));
