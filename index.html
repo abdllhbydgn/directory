@@ -544,7 +544,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-29T16:16:05.768Z';
+const SURUM_ISO='2026-12-29T16:31:37.887Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -2298,11 +2298,11 @@ async function kilitAc(k64,prof,ek){
 // ---- tek cihaz / tek oturum: ayni hesapla baska cihazdan girilince eski oturum kapanir; giris kaydi tutulur ----
 const cid=()=>{try{let v=localStorage.getItem('fr_cihaz');if(!v){v=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('fr_cihaz',v);}return v;}catch(e){return 'x'+Math.random().toString(16).slice(2,12);}};
 const cihazAdi=()=>{const t=navigator.userAgent;return (/Edg\//.test(t)?'Edge':/OPR\//.test(t)?'Opera':/Chrome\//.test(t)?'Chrome':/Firefox\//.test(t)?'Firefox':/Safari\//.test(t)?'Safari':'?')+' · '+(/Windows/.test(t)?'Windows':/Android/.test(t)?'Android':/iPhone|iPad/.test(t)?'iOS':/Mac OS/.test(t)?'Mac':/Linux/.test(t)?'Linux':'?');};
-// cihaz siniri: bir uyelik 2 bilgisayar + 1 telefon; liste oturum.cihazlar icinde (uye yalniz oturum ve girisler yazabilir)
-const SINIR={pc:2,tel:1};
+// cihaz siniri: bir uyelik 1 bilgisayar + 1 telefon; liste oturum.cihazlar icinde (uye yalniz oturum ve girisler yazabilir)
+const SINIR={pc:1,tel:1};
 const cihazTuru=()=>/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)?'tel':'pc';
 const UY={baska:['Oturumunuz kapatıldı','Bu üyelikle başka bir cihazdan giriş yapıldı. Üyelik aynı anda yalnız tek cihazda kullanılabilir.','Your session was closed','This membership was used on another device. It can be open on only one device at a time.','تم إغلاق جلستك','تم الدخول بهذه العضوية من جهاز آخر. يمكن استخدام العضوية على جهاز واحد فقط في الوقت نفسه.'],
-cihaz:['Bu cihaz kayıtlı değil','Üyeliğiniz 2 bilgisayar ve 1 telefonda kullanılabilir. Cihaz değiştirdiyseniz yöneticiye yazın: info@nscstr.com','This device is not registered','Your membership works on 2 computers and 1 phone. If you changed a device, write to the administrator: info@nscstr.com','هذا الجهاز غير مسجل','تعمل عضويتك على حاسوبين وهاتف واحد. إذا غيرت جهازك فاكتب إلى المسؤول: info@nscstr.com']};
+cihaz:['Bu cihaz kayıtlı değil','Üyeliğiniz 1 bilgisayar ve 1 telefonda kullanılabilir. Cihaz değiştirdiyseniz yöneticiye yazın: info@nscstr.com','This device is not registered','Your membership works on 1 computer and 1 phone. If you changed a device, write to the administrator: info@nscstr.com','هذا الجهاز غير مسجل','تعمل عضويتك على حاسوب واحد وهاتف واحد. إذا غيرت جهازك فاكتب إلى المسؤول: info@nscstr.com']};
 function uyariEkrani(){
   let t=null;try{t=sessionStorage.getItem('fr_uyari');}catch(e){}
   if(!UY[t]||document.getElementById('fr_uyari'))return;
