@@ -544,7 +544,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2026-12-30T17:25:45.663Z';
+const SURUM_ISO='2026-12-30T17:28:34.430Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1302,7 +1302,7 @@ function kart(){
   const rozet=gruplar(f).map(g=>`<span class="rozet">${T(g)}</span>`).join('');
   k.innerHTML=`<div class="bas"><b>${T('FİRMA KARTI')}</b><span>${sira+1} / ${gorunen.length}</span><button class="btn" data-yon="-1">${T('‹ Önceki')}</button><button class="btn" data-yon="1">${T('Sonraki ›')}</button><button class="btn" data-kapat="1">${T('✕ Kapat')}</button></div><div class="ic">
   ${haritaKutu(f)}<div class="kunye">${avatar(f,'buyuk')}<div><h3>${esc(kisaUnvan(f.ad))}</h3><div class="alt">${esc(kisaUnvan(T(f.alt)))}</div>${rozet}</div>${bayrak(f)}</div>
-  <div class="dugme tek">${f.mail?`<a class="btn a" href="mailto:${esc(f.mail)}">${T('Firmaya mail yaz')}</a>`:''}${tel?`<button class="btn a" data-k="${esc(tel)}">${T('Telefonu kopyala')}</button>`:''}${waNo(f)?`<a class="btn a wa" href="https://wa.me/${waNo(f)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:''}<a class="btn a" href="mailto:info@nscstr.com?subject=${encodeURIComponent((DIL==='en'?'Report a mistake: ':DIL==='ar'?'إبلاغ عن خطأ: ':'Hata bildirimi: ')+f.ad)}">⚠️ ${DIL==='en'?'Report a mistake':DIL==='ar'?'إبلاغ عن خطأ':'Hata bildir'}</a>${f.mail?`<button class="btn a" data-k="${esc(f.mail)}">${T('Maili kopyala')}</button>`:''}${bag(T('Web sitesi'),web)}${window.pasifKart?window.pasifKart():''}${window.DUZEN?`<button class="btn y" id="duzenle">✎ ${T('Düzenle')}</button>`:''}</div>${bolum(T('ÜRETİM VE İŞ ALANI'),URETIM(f))}${bolum(T('İLETİŞİM'),ALAN(f))}${window.TAM?bolum(T('KAPASİTE, DENETİM VE NOTLAR (İÇ BİLGİ)'),IC_URETIM(f).concat(IC_ALAN(f))):''}</div>`;
+  <div class="dugme tek">${f.mail?`<a class="btn a" href="mailto:${esc(f.mail)}">${T('Firmaya mail yaz')}</a>`:''}${tel?`<button class="btn a" data-k="${esc(tel)}">${T('Telefonu kopyala')}</button>`:''}${waNo(f)?`<a class="btn a wa" href="https://wa.me/${waNo(f)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`:''}<a class="btn a" href="mailto:abdullah.baydogan@nscstr.com?subject=${encodeURIComponent((DIL==='en'?'Report a mistake: ':DIL==='ar'?'إبلاغ عن خطأ: ':'Hata bildirimi: ')+f.ad)}">⚠️ ${DIL==='en'?'Report a mistake':DIL==='ar'?'إبلاغ عن خطأ':'Hata bildir'}</a>${f.mail?`<button class="btn a" data-k="${esc(f.mail)}">${T('Maili kopyala')}</button>`:''}${bag(T('Web sitesi'),web)}${window.pasifKart?window.pasifKart():''}${window.DUZEN?`<button class="btn y" id="duzenle">✎ ${T('Düzenle')}</button>`:''}</div>${bolum(T('ÜRETİM VE İŞ ALANI'),URETIM(f))}${bolum(T('İLETİŞİM'),ALAN(f))}${window.TAM?bolum(T('KAPASİTE, DENETİM VE NOTLAR (İÇ BİLGİ)'),IC_URETIM(f).concat(IC_ALAN(f))):''}</div>`;
   k.scrollTop=0;
 }
 
@@ -2312,7 +2312,7 @@ const cihazAdi=()=>{const t=navigator.userAgent;return (/Edg\//.test(t)?'Edge':/
 const SINIR={pc:1,tel:1};
 const cihazTuru=()=>/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent)?'tel':'pc';
 const UY={baska:['Oturumunuz kapatıldı','Bu üyelikle başka bir cihazdan giriş yapıldı. Üyelik aynı anda yalnız tek cihazda kullanılabilir.','Your session was closed','This membership was used on another device. It can be open on only one device at a time.','تم إغلاق جلستك','تم الدخول بهذه العضوية من جهاز آخر. يمكن استخدام العضوية على جهاز واحد فقط في الوقت نفسه.'],
-cihaz:['Bu cihaz kayıtlı değil','Üyeliğiniz 1 bilgisayar ve 1 telefonda kullanılabilir. Cihaz değiştirdiyseniz yöneticiye yazın: info@nscstr.com','This device is not registered','Your membership works on 1 computer and 1 phone. If you changed a device, write to the administrator: info@nscstr.com','هذا الجهاز غير مسجل','تعمل عضويتك على حاسوب واحد وهاتف واحد. إذا غيرت جهازك فاكتب إلى المسؤول: info@nscstr.com']};
+cihaz:['Bu cihaz kayıtlı değil','Üyeliğiniz 1 bilgisayar ve 1 telefonda kullanılabilir. Cihaz değiştirdiyseniz yöneticiye yazın: abdullah.baydogan@nscstr.com','This device is not registered','Your membership works on 1 computer and 1 phone. If you changed a device, write to the administrator: abdullah.baydogan@nscstr.com','هذا الجهاز غير مسجل','تعمل عضويتك على حاسوب واحد وهاتف واحد. إذا غيرت جهازك فاكتب إلى المسؤول: abdullah.baydogan@nscstr.com']};
 function uyariEkrani(){
   let t=null;try{t=sessionStorage.getItem('fr_uyari');}catch(e){}
   if(!UY[t]||document.getElementById('fr_uyari'))return;
