@@ -544,7 +544,7 @@ const T=s=>DIL==='tr'?s:(Object.prototype.hasOwnProperty.call(SOZLUK,s)?SOZLUK[s
 // veri degeri: once tamami, olmazsa virgulle ayrilmis parcalari
 const TV=v=>{if(!v||DIL==='tr')return v||'';const t=T(v);return t!==v?t:String(v).split(/,\s*/).map(T).join(DIL==='ar'?'، ':', ');};
 // Sürüm damgası: her yayında program güncelleyen tarih (UTC); izleyenin yerel saatiyle GG.AA.YYYY SS:DD gösterilir
-const SURUM_ISO='2027-01-01T19:54:28.045Z';
+const SURUM_ISO='2027-01-02T14:46:04.370Z';
 Object.assign(SOZLUK,{'Sürüm':['Version','الإصدار']});
 function surumYaz(){const e=$('#surum');if(!e||!/^\d{4}-/.test(SURUM_ISO))return;const d=new Date(SURUM_ISO),p=x=>String(x).padStart(2,'0');e.textContent=T('Sürüm')+': '+p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function saatYaz(){const an=new Date();surumYaz();
@@ -1190,8 +1190,8 @@ function tvOynat(){
 }
 // footer ustunde tanitim videosu (mevcut tanitim.mp4; nscstr.com yanit vermezse ayni dosyanin GitHub kopyasi)
 function tvBlok(){
-  const Y={tr:['Tanıtım videomuz','NSCS ile şirketiniz büyüsün'],en:['Our introduction video','Grow your company with NSCS'],ar:['فيديو التعريف','مع NSCS تنمو شركتكم']}[DIL]||['Tanıtım videomuz',''];
-  return `<section id="tvid" dir="ltr"><h4>${Y[0]}</h4><p>${Y[1]}</p><div class="tvk"><video controls playsinline loop preload="metadata" poster="tanitim-kapak.jpg" controlslist="nodownload" src="https://nscstr.com/tanitim.mp4?v=3" onerror="if(!this._y){this._y=1;this.src='tanitim.mp4';this.load();this.play().catch(()=>{});}"></video></div></section>`;
+  const Y={tr:['Yeni yıl videomuz','Mutlu yıllar 2027'],en:['Our New Year video','Happy New Year 2027'],ar:['فيديو العام الجديد','كل عام وأنتم بخير 2027']}[DIL]||['Yeni yıl videomuz',''];
+  return `<section id="tvid" dir="ltr"><h4>${Y[0]}</h4><p>${Y[1]}</p><div class="tvk"><video controls playsinline loop preload="metadata" poster="tanitim-yeniyil.jpg" controlslist="nodownload" src="tanitim-yeniyil.mp4"></video></div></section>`;
 }
 function altBant(){
   const BH=s=>({'FİRMA REHBERİ':'Firma Rehberi','COMPANY DIRECTORY':'Company Directory','TEXTILE CONSULTING':'Textile Consulting','QUALITY PORTAL':'Quality Portal'})[s]||s;
